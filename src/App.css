@@ -1,0 +1,587 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app {
+  max-width: 2800px;
+  width: 100%;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.app-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* Navigation */
+.app-nav {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.app-nav button {
+  padding: 12px 24px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.app-nav button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.app-nav button.ativo {
+  background: white;
+  color: #667eea;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content */
+.app-main {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  min-height: 400px;
+}
+
+.app-main h2 {
+  color: #333;
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/* Dashboard */
+.dashboard {
+  width: 100%;
+}
+
+.saldos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.saldo-card {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.saldo-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.pessoas-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.pessoa {
+  font-weight: 700;
+  font-size: 1.1rem;
+  flex: 1;
+}
+
+.seta {
+  font-size: 1.5rem;
+  color: #666;
+}
+
+.valor-saldo {
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: 600;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.valor-saldo.positivo {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.valor-saldo.negativo {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.valor-saldo.zero {
+  background: #e0e7ff;
+  color: #4f46e5;
+}
+
+/* Nova Transação */
+.nova-transacao {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.campo label {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.campo input,
+.campo select {
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.btn-adicionar {
+  padding: 14px 28px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+}
+
+.btn-adicionar:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-adicionar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.erro {
+  color: #dc2626;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 10px;
+  background: #fee2e2;
+  border-radius: 8px;
+}
+
+/* Histórico */
+.historico {
+  width: 100%;
+}
+
+.transacoes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.transacao-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+  border-left: 4px solid #667eea;
+  transition: all 0.3s ease;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.transacao-card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transform: translateX(5px);
+}
+
+.transacao-card.quitada {
+  opacity: 0.6;
+  border-left-color: #10b981;
+  background: #f0fdf4;
+}
+
+.transacao-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.transacao-pessoas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.transacao-pessoas .seta {
+  color: #666;
+}
+
+.transacao-detalhes {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.transacao-detalhes .valor {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #667eea;
+}
+
+.transacao-detalhes .descricao {
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.transacao-detalhes .data-local {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.transacao-acoes {
+  display: flex;
+  align-items: center;
+}
+
+.btn-quitar {
+  padding: 10px 20px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-quitar:hover {
+  background: #059669;
+  transform: scale(1.05);
+}
+
+.status-quitada {
+  padding: 8px 16px;
+  background: #d1fae5;
+  color: #065f46;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Pessoas */
+.pessoas {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.adicionar-pessoa {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.adicionar-pessoa input {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.adicionar-pessoa input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.adicionar-pessoa button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.adicionar-pessoa button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.pessoas-lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.pessoa-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background: #f9fafb;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.pessoa-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.pessoa-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.pessoa-nome {
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+}
+
+/* Responsividade para tablets */
+@media (max-width: 768px) {
+  .app {
+    padding: 15px;
+  }
+
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .app-header p {
+    font-size: 1rem;
+  }
+
+  .app-main {
+    padding: 20px;
+  }
+
+  .app-main h2 {
+    font-size: 1.5rem;
+  }
+
+  .saldos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .app-nav {
+    gap: 8px;
+  }
+
+  .app-nav button {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+  }
+
+  .transacao-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .transacao-acoes {
+    width: 100%;
+  }
+
+  .btn-quitar,
+  .status-quitada {
+    width: 100%;
+    text-align: center;
+  }
+
+  .pessoas-lista {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+}
+
+/* Responsividade para mobile */
+@media (max-width: 480px) {
+  .app {
+    padding: 10px;
+  }
+
+  .app-header {
+    padding: 15px;
+    margin-bottom: 20px;
+  }
+
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .app-header p {
+    font-size: 0.9rem;
+  }
+
+  .app-nav {
+    gap: 6px;
+  }
+
+  .app-nav button {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    flex: 1;
+    min-width: calc(50% - 3px);
+  }
+
+  .app-main {
+    padding: 15px;
+  }
+
+  .app-main h2 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+
+  .saldo-card {
+    padding: 15px;
+  }
+
+  .pessoas-info {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .pessoa {
+    font-size: 1rem;
+  }
+
+  .valor-saldo {
+    font-size: 0.85rem;
+    padding: 10px;
+  }
+
+  .transacao-pessoas {
+    font-size: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .transacao-detalhes .valor {
+    font-size: 1.1rem;
+  }
+
+  .adicionar-pessoa {
+    flex-direction: column;
+  }
+
+  .adicionar-pessoa input,
+  .adicionar-pessoa button {
+    width: 100%;
+  }
+
+  .pessoas-lista {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+  }
+
+  .pessoa-avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .pessoa-nome {
+    font-size: 0.9rem;
+  }
+}
+
+/* Animações */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.saldo-card,
+.transacao-card,
+.pessoa-card {
+  animation: fadeIn 0.5s ease;
+}
